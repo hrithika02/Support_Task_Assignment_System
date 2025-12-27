@@ -1,0 +1,54 @@
+package com.examly.springapp.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import com.examly.springapp.model.Task;
+import com.examly.springapp.repository.TaskRepository;
+import java.util.List;
+
+@Service
+public class TaskServiceImpl implements TaskService {
+    
+    @Autowired
+    private TaskRepository taskRepository;
+    
+    @Override
+    public Task saveTask(Task task) {
+        return taskRepository.save(task);
+    }
+    
+    @Override
+    public List<Task> getAllTasks() {
+        return taskRepository.findAll();
+    }
+    
+    @Override
+    public Task getTaskById(Long id) {
+        return taskRepository.findById(id).orElse(null);
+    }
+    
+    @Override
+    public Task updateTask(Task task) {
+        return taskRepository.save(task);
+    }
+    
+    @Override
+    public Task updateTaskStatus(Long id, String status) {
+        Task task = getTaskById(id);
+        if (task != null) {
+            task.setStatus(status);
+            return taskRepository.save(task);
+        }
+        return null;
+    }
+    
+    @Override
+    public List<Task> getTasksByUserId(Long userId) {
+        return taskRepository.findByCreatedById(userId);
+    }
+    
+    @Override
+    public List<Task> getTasksByStatus(String status) {
+        return taskRepository.findByStatus(status);
+    }
+}
